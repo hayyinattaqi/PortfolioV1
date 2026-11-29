@@ -64,7 +64,8 @@ export type Work = {
   role: string;
   team: string;
   tools: string[];
-  link?: { label: string; href: string };
+  /** buttons on the case-study hero; the first one is also the card fallback when there is no case study */
+  links?: { kind: "live" | "github"; href: string }[];
   cover?: string; // e.g. "/works/impact-circle/cover.png" (public folder)
   accent: "matcha" | "strawberry" | "sage" | "lily";
   glyph: string; // ascii glyph shown on placeholder covers
@@ -90,7 +91,7 @@ export const works: Work[] = [
     slug: "depths",
     title: "Depths",
     summary:
-      "A push-your-luck roguelike where every floor is resolved on-chain: one wallet popup per run, and it still feels like a game. 2nd place at Monad Blitz.",
+      "I built the web client of a push-your-luck roguelike where every floor is resolved on-chain: one wallet popup per run, and it still feels like a game. 2nd place at Monad Blitz.",
     year: "2026",
     tags: ["Full Stack", "Web3", "B2C"],
     status: "won",
@@ -98,7 +99,10 @@ export const works: Work[] = [
     role: "Full-Stack Developer",
     team: "3 people · Aditya, Daffa & me",
     tools: ["Next.js", "TypeScript", "Solidity", "wagmi", "viem", "Claude Code"],
-    link: { label: "Play it live", href: "https://depths-monad.vercel.app" },
+    links: [
+      { kind: "live", href: "https://depths-monad.vercel.app/" },
+      { kind: "github", href: "https://github.com/hayyinattaqi/Depths" },
+    ],
     cover: "/works/depths/cover.webp",
     accent: "lily",
     glyph: "▼",
@@ -108,14 +112,14 @@ export const works: Work[] = [
     slug: "ipal-gis",
     title: "IPAL GIS",
     summary:
-      "A public map of Yogyakarta's wastewater network where anyone can report a problem, and a CMS where officers take every report through to a documented repair.",
+      "I designed a public map of Yogyakarta's 135 km wastewater network where anyone can report a problem, and the CMS officers use to take every report through to a documented repair.",
     year: "2026",
     tags: ["UI/UX Design", "GIS", "B2G"],
     status: "shipped",
     role: "UI/UX Designer",
     team: "4 people · client: BPALPJK, Dinas PUP-ESDM DIY",
     tools: ["Figma", "FigJam"],
-    link: { label: "See it live", href: "https://bpalpjk.jogjaprov.go.id/ipal/map" },
+    links: [{ kind: "live", href: "https://bpalpjk.jogjaprov.go.id/ipal/map" }],
     cover: "/works/ipal-gis/cover.webp",
     accent: "matcha",
     glyph: "◎",
@@ -125,14 +129,14 @@ export const works: Work[] = [
     slug: "kahasolusi",
     title: "Kahasolusi",
     summary:
-      "Company profile and CMS for a Yogyakarta software house that used to pitch with slides, designed from sticky notes to a working prototype.",
+      "I designed the company profile and CMS for a Yogyakarta software house that used to pitch with slides, from sticky notes to the prototype the developers shipped.",
     year: "2025",
     tags: ["UI/UX Design", "B2B"],
     status: "shipped",
     role: "UI/UX Designer",
     team: "4 people · client: PT Kaha Solusi Indonesia",
     tools: ["Figma", "FigJam", "Maze"],
-    link: { label: "See it live", href: "https://kahasolusi.com" },
+    links: [{ kind: "live", href: "https://kahasolusi.com/" }],
     cover: "/works/kahasolusi/cover.webp",
     accent: "strawberry",
     glyph: "◆",
@@ -142,14 +146,17 @@ export const works: Work[] = [
     slug: "verifasli",
     title: "VerifAsli",
     summary:
-      "On-chain ownership tags that make stolen phones, laptops and bikes hard to resell. My first hackathon and first web3 dApp, built solo.",
+      "I built, solo, on-chain ownership tags that make stolen phones, laptops and bikes hard to resell. My first hackathon and first dApp, on mainnet in one week.",
     year: "2026",
     tags: ["Full Stack", "Web3", "B2C"],
     status: "shipped",
     role: "Full-Stack Developer",
     team: "Solo · GirlsMeetTech Build Week Vol.2",
     tools: ["Solidity", "ethers.js", "Remix", "Claude"],
-    link: { label: "See it live", href: "https://verifasli.website" },
+    links: [
+      { kind: "live", href: "https://verifasli.website/" },
+      { kind: "github", href: "https://github.com/hayyinattaqi/VerifAsli" },
+    ],
     cover: "/works/verifasli/cover.webp",
     accent: "sage",
     glyph: "◈",
@@ -159,14 +166,14 @@ export const works: Work[] = [
     slug: "apotrack",
     title: "Apotrack",
     summary:
-      "Clinic medicine inventory by batch: stock in and out with guards, and one dashboard for what's expiring, expired or running low.",
+      "I'm building, solo and full stack, a clinic medicine inventory by batch: guarded stock in and out, and one dashboard for what's expiring, expired or running low.",
     year: "2026",
     tags: ["Full Stack", "HealthTech", "B2B"],
     status: "building",
     role: "Full-Stack Developer",
     team: "Solo · coursework",
     tools: ["Vue 3", "Laravel 12", "MySQL", "Docker"],
-    link: { label: "GitHub", href: "https://github.com/hayyinattaqi/uts-pl-24-540113-SV-24777" },
+    links: [{ kind: "github", href: "https://github.com/hayyinattaqi/uts-pl-24-540113-SV-24777" }],
     cover: "/works/apotrack/obat-keluar.webp",
     accent: "sage",
     glyph: "+",
@@ -189,9 +196,29 @@ export const works: Work[] = [
       timeline: "April — May 2026",
       sections: {
         tldr: {
-          title: "A one-day seminar, campaigned into 200+ registrations",
+          title: "I designed a one-day seminar's campaign into 200+ registrations",
           body: [
-            "I designed 15+ pieces for AIESEC in UGM's career seminar as one visual system. The campaign reached 35K+ accounts and brought in 200+ registrations.",
+            {
+              kind: "brief",
+              project: "The brand and marketing campaign for Impact Circle 2026, AIESEC in UGM's offline career seminar.",
+              problem:
+                "A one-day seminar has to win students' attention against everything else on their feed, with about two months to fill the room.",
+              opportunity:
+                "Students don't show up for an event schedule. They show up for answers: what will I get, who's speaking, and why now.",
+              solution:
+                "I designed 15+ campaign pieces as one visual system within AIESEC's brand guidelines, with content planned around the audience's questions instead of the rundown.",
+              result:
+                "70K+ impressions, 35K+ accounts reached and 200+ registrations. The campaign's top-performing post was mine: 19.9K impressions, 7.7K reach and 102 shares on its own.",
+            },
+            {
+              kind: "did",
+              items: [
+                { lead: "Designed 15+ promotional pieces", text: "as one visual system, so every post read as the same campaign." },
+                { lead: "Created the campaign's best-performing post:", text: "19.9K impressions, 7.7K reach, 288 likes and 102 shares." },
+                { lead: "Planned the content", text: "around what the audience wanted to know, not around the event schedule." },
+                { lead: "Kept every channel consistent,", text: "working with cross-functional teams on timing and branding." },
+              ],
+            },
           ],
         },
         background: {
@@ -203,9 +230,9 @@ export const works: Work[] = [
         process: {
           title: "TODO — e.g. “One system, fifteen pieces”",
           body: [
-            "Built a visual system around AIESEC's brand guidelines so 15+ promotional pieces could feel like one campaign.",
-            "Planned content around the audience's questions (what will I get, who's speaking, why now) rather than around the event schedule.",
-            "Worked with cross-functional teams to keep timing and branding consistent across every channel.",
+            "I built a visual system around AIESEC's brand guidelines so 15+ promotional pieces could feel like one campaign.",
+            "I planned content around the audience's questions (what will I get, who's speaking, why now) rather than around the event schedule.",
+            "I worked with cross-functional teams to keep timing and branding consistent across every channel.",
           ],
         },
         product: {

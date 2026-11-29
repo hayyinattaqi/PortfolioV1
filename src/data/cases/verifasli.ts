@@ -4,10 +4,33 @@ export const verifasli: CaseStudy = {
   timeline: "Hackathon build week · 2026",
   sections: {
     tldr: {
-      title: "Don't help the owner find it. Make it impossible to sell.",
+      title: "I built, solo, a way to make stolen goods impossible to sell",
       body: [
-        "VerifAsli lets you register a phone, laptop, bike or camera to your wallet and stick a QR tag on it. If it's stolen, one transaction marks it stolen, permanently and publicly. Anyone about to buy it second-hand can scan the tag first, no wallet needed.",
-        "I built it solo, contract and front end, for GirlsMeetTech's Build Week Hackathon Vol.2 (RWA track) on BOT Chain. It was my first hackathon, and my first time touching web3.",
+        {
+          kind: "brief",
+          project:
+            "VerifAsli, an on-chain ownership registry for phones, laptops, bikes and cameras, with a QR tag any second-hand buyer can scan. Built for GirlsMeetTech's Build Week Hackathon Vol.2 (RWA track) on BOT Chain.",
+          problem:
+            "In Indonesia, stolen goods are resold through the same channels as honest used ones (Facebook Marketplace, OLX, phone counters, buy-and-sell groups), and a buyer meeting a stranger for cash on delivery has no way to check where an item came from.",
+          opportunity:
+            "Thieves don't keep what they steal, they sell it. Take away the resale market and theft stops paying, something a lost-and-found reward never could.",
+          solution:
+            "I reframed the brief from 'return lost items' to 'make stolen items impossible to sell': register an item to your wallet, tag it with a QR, and mark it stolen with one permanent, public transaction that any buyer can check without a wallet.",
+          result:
+            "Built entirely by me in one build week and deployed to BOT Chain mainnet, live at verifasli.website. It was my first hackathon and my first dApp, and it launched me into web3: my next project, Depths, won 2nd place at Monad Blitz.",
+        },
+        {
+          kind: "did",
+          title: "What I did (all of it)",
+          items: [
+            { lead: "Owned it end to end, solo:", text: "the idea, the product design, the smart contract, the front end and the deployment." },
+            { lead: "Reframed the problem.", text: "Threw away my first lost-and-found idea after asking who it actually helps, and designed for blocking resale instead." },
+            { lead: "Wrote and deployed the Solidity contract", text: "to BOT Chain mainnet, after testing every action on testnet, including a wallet-free check in an incognito window." },
+            { lead: "Designed privacy in from the start.", text: "IMEIs and serials are hashed with keccak256 in the browser, so only the hash goes on-chain, and duplicates are still blocked." },
+            { lead: "Built the whole front end", text: "as a single HTML file with ethers.js and qrcode.js: no build step, no backend, hosted on GitHub Pages under a custom domain." },
+            { lead: "Learned web3 from zero within the week,", text: "using Claude as a pair programmer, and shared the build journey publicly on X." },
+          ],
+        },
       ],
     },
     background: {
@@ -34,9 +57,9 @@ export const verifasli: CaseStudy = {
       ],
     },
     process: {
-      title: "One flow, five actions",
+      title: "How I kept it to one flow and five actions",
       body: [
-        "I kept VerifAsli to a single main flow, and made each step a single action.",
+        "I designed VerifAsli around a single main flow, and made each step a single action.",
         {
           kind: "flow",
           steps: [
@@ -50,7 +73,7 @@ export const verifasli: CaseStudy = {
         { kind: "visual", name: "verif-tag", caption: "What a buyer sees on scanning: clean, or reported stolen." },
 
         { kind: "h3", text: "Keeping IMEIs off a public ledger" },
-        "A blockchain is public forever, and an IMEI is personal. So the serial number never leaves the browser in plain text: it's hashed with keccak256 first, and the contract only stores the hash. That's enough to stop the same item being registered twice, and it reveals nothing about it.",
+        "A blockchain is public forever, and an IMEI is personal. So I made sure the serial number never leaves the browser in plain text: it's hashed with keccak256 first, and my contract only stores the hash. That's enough to stop the same item being registered twice, and it reveals nothing about it.",
         { kind: "visual", name: "verif-hash" },
 
         { kind: "h3", text: "Keeping the build small" },
@@ -76,7 +99,7 @@ export const verifasli: CaseStudy = {
     impact: {
       title: "A first dApp that actually works",
       body: [
-        "VerifAsli is deployed on BOT Chain mainnet and live at verifasli.website, with the source on GitHub. I shared the build journey as I went, on X at @VerifAsli.",
+        "I took VerifAsli from a blank page to BOT Chain mainnet in one build week. It's live at verifasli.website, with the source on GitHub. I shared the build journey as I went, on X at @VerifAsli.",
         "What I kept: a working dApp, a field I want to go much deeper into, and a lot of gratitude for the people who got me to take the first step. My next web3 project, Depths, took 2nd place at Monad Blitz.",
       ],
     },

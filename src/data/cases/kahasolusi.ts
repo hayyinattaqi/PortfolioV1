@@ -6,10 +6,32 @@ export const kahasolusi: CaseStudy = {
   timeline: "Aug — Dec 2025",
   sections: {
     tldr: {
-      title: "A software house that pitched with slides, given a home on the web",
+      title: "I took a software house from pitch decks to a live website and CMS",
       body: [
-        "Kahasolusi had years of work for universities, government offices and private companies, but no website: every pitch started from a slide deck. As the UI/UX designer in a team of four, I designed their company profile and the CMS behind it, from FigJam sticky notes to a high-fidelity Figma prototype the developers built from.",
-        "It's live at kahasolusi.com, with a CMS so the Kahasolusi team can keep it up to date without a developer.",
+        {
+          kind: "brief",
+          project:
+            "A company profile website and CMS for PT Kaha Solusi Indonesia, a Yogyakarta software house that builds for universities, government offices and private companies.",
+          problem:
+            "Years of client work, but no website. Their track record was scattered across pitch decks, documents and WhatsApp threads, so a prospective client had nothing official to check, and every update meant editing files by hand.",
+          opportunity:
+            "Every one of their buyers asks the same thing before signing: have you solved this for someone like me? A portfolio that answers that in two clicks is a sales tool that keeps working between pitches.",
+          solution:
+            "As the team's UI/UX designer, I designed a public site built around proof (projects filtered by sector, each written up as a mini case study) and a 9-module CMS so the team updates everything without a developer, including a review flow that keeps spam off the homepage.",
+          result:
+            "Shipped and live at kahasolusi.com, built by the developers from my high-fidelity Figma prototype: 6 public pages and 9 CMS modules.",
+        },
+        {
+          kind: "did",
+          items: [
+            { lead: "Defined who the site is for.", text: "Wrote 4 personas across Kahasolusi's client segments (academic, government, researcher, private) and set the north star every page was designed against." },
+            { lead: "Broke down the brief.", text: "Mapped every feature in FigJam as public vs. admin, so no public section could ship without a CMS screen behind it." },
+            { lead: "Designed the information architecture", text: "for both the public site and the CMS, alongside the team's SRS." },
+            { lead: "Wireframed every page, then built the design system:", text: "colour tokens, type scale, buttons, cards and navigation variants, and took every screen to high fidelity." },
+            { lead: "Solved a security risk with design.", text: "Designed a submit → admin-approve review flow with consent and a captcha, instead of publishing reviews instantly or locking them to admins." },
+            { lead: "Handed off and followed through,", text: "working with the developers during the build so the live site matched the design." },
+          ],
+        },
       ],
     },
     background: {
@@ -64,14 +86,14 @@ export const kahasolusi: CaseStudy = {
       ],
     },
     process: {
-      title: "From sticky notes to a working prototype",
+      title: "How I took it from sticky notes to a working prototype",
       body: [
         { kind: "h3", n: "01", text: "Splitting features by who uses them" },
         "In FigJam I broke the brief into sticky notes: one colour for what visitors see, another for what admins manage. It made a quiet rule visible early. Every piece of public content needs an admin screen behind it, or it goes stale the week after launch.",
         { kind: "figure", img: img("feature-breakdown", "FigJam board with red sticky notes for public features and cyan notes for admin features"), caption: "My feature breakdown in FigJam. Public features in red, admin features in cyan." },
 
         { kind: "h3", n: "02", text: "Organising the site around proof" },
-        "Alongside the team's requirements document (SRS), I turned the features into an information architecture. The portfolio got the most depth: a filter for the three client types, and a project page that reads like a short case study, with client, system, tech stack, problem, solution and a gallery.",
+        "Alongside the team's requirements document (SRS), I turned the features into an information architecture. I gave the portfolio the most depth, because it's where the trust question gets answered: a filter for the three client types, and a project page that reads like a short case study, with client, system, tech stack, problem, solution and a gallery.",
         { kind: "visual", name: "kaha-sitemap", caption: "Information architecture of the public site and the CMS." },
 
         { kind: "h3", n: "03", text: "Wireframes first, then a design system" },
@@ -90,7 +112,7 @@ export const kahasolusi: CaseStudy = {
         },
 
         { kind: "h3", n: "04", text: "The testimonial problem" },
-        "Kahasolusi wanted clients to post reviews themselves. Great for trust, and an open door for abuse: bots, trolls, or a flood of fake one-star reviews overnight. An open form on a public site is also exactly where people try SQL injection.",
+        "Kahasolusi wanted clients to post reviews themselves. Great for trust, and an open door for abuse: bots, trolls, or a flood of fake one-star reviews overnight. An open form on a public site is also exactly where people try SQL injection. I weighed three options:",
         {
           kind: "options",
           items: [
@@ -108,12 +130,12 @@ export const kahasolusi: CaseStudy = {
       ],
     },
     product: {
-      title: "One site for clients, one CMS for the team",
+      title: "What I designed: one site for clients, one CMS for the team",
       body: [
-        "The public site leads with what the personas asked for: projects filtered by sector, the stack Kahasolusi works with, the team's experience, and a way to get in touch on every page (form, WhatsApp, email, LinkedIn).",
+        "I made the public site lead with what the personas asked for: projects filtered by sector, the stack Kahasolusi works with, the team's experience, and a way to get in touch on every page (form, WhatsApp, email, LinkedIn).",
         { kind: "figure", frame: "browser", img: img("portfolio-grid", "Portfolio page with sector tabs and project cards"), caption: "The portfolio, filtered by sector: academic, government, private." },
         { kind: "figure", frame: "browser", img: img("testimonial-form", "Review form with name, company, email, message, consent checkbox and captcha"), caption: "The review form: details, message, consent and a captcha before anything is sent." },
-        "Behind it, every dynamic block on the site has a home in the CMS: portfolio, technologies, clients, team, company profile, multimedia, contact CTAs and feedback. The dashboard opens with visitor analytics, including which provinces visitors come from, a direct read on where the next clients are.",
+        "Behind it, I gave every dynamic block on the site a home in the CMS: portfolio, technologies, clients, team, company profile, multimedia, contact CTAs and feedback. The dashboard opens with visitor analytics, including which provinces visitors come from, a direct read on where the next clients are.",
         {
           kind: "gallery",
           cols: 2,
@@ -127,7 +149,7 @@ export const kahasolusi: CaseStudy = {
     impact: {
       title: "From a pitch deck to a live domain",
       body: [
-        "Kahasolusi now has an official home at kahasolusi.com that its own team can keep current. Every project, technology and team member is one CMS form away from the public site, and reviews arrive pre-screened.",
+        "Kahasolusi now has an official home at kahasolusi.com that its own team can keep current, built from my designs. Every project, technology and team member is one CMS form away from the public site, and thanks to the approval flow I designed, reviews arrive pre-screened.",
       ],
       stats: [
         { value: "6", label: "public pages" },

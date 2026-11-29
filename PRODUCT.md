@@ -22,7 +22,7 @@ A Software Engineering student (Sekolah Vokasi UGM, 2024–2028) who works acros
 ## Operating Context
 
 - Visitors land on the home page from links; desktop first for recruiters, but phones must work fully.
-- Two reading modes are a confirmed product feature: **"the whole story"** (full scroll-told page with the laptop intro) and **"the gist"** (short-on-time mode: skips the intro, trims long reads, case studies show only TL;DR + Impact). The toggle never mentions "recruiter". `?gist` in a link opens the gist mode.
+- Two reading modes are a confirmed product feature: **"the whole story"** (full scroll-told page with the laptop intro) and **"the gist"** (short-on-time mode: skips the intro, trims long reads, case studies show only TL;DR + Impact). The toggle never mentions "recruiter". `?gist` in a link opens the gist mode. Phones always read the whole story: no toggle, a burger menu instead (2026-11-29).
 - Case studies live at `/work/[slug]` with fixed sections: TL;DR, Background, Problem, Process, Final Product, Impact, Reflections — each with its own one-sentence title.
 
 ## Capabilities and Constraints

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { scrollToTarget } from "@/components/SmoothScroll";
 import { GIST_KEY, useGist } from "@/components/GistMode";
 import { StatusChip } from "@/components/Inspector";
+import { ResumeButton } from "@/components/Resume";
 
 /** `story`: only in the whole story, hidden in the gist */
 const items: { id: string; label: string; story?: boolean }[] = [
@@ -43,14 +44,15 @@ export default function Nav() {
 
   const showSections = pastIntro || gist;
   const visibleItems = items.filter((it) => !(gist && it.story));
+  const [menu, setMenu] = useState(false);
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 md:top-4 md:px-6">
-      {/* once the page is reading as a page, the header gets its own ground so content never runs through it */}
+      {/* once the page is reading as a page (or the phone menu is open), the header gets its own ground so content never runs through it */}
       <div
         aria-hidden
         className={`absolute inset-x-0 -top-3 h-[64px] border-b border-line bg-paper transition-opacity duration-300 md:-top-4 md:h-[76px] ${
-          showSections ? "opacity-100" : "opacity-0"
+          showSections || menu ? "opacity-100" : "opacity-0"
         }`}
       />
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2">
@@ -99,8 +101,131 @@ export default function Nav() {
         </AnimatePresence>
 
         <GistToggle active={active} />
+        <PhoneMenu open={menu} setOpen={setMenu} items={visibleItems} active={active} />
       </div>
     </header>
+  );
+}
+
+/** Phones only: a burger that drops the section list (and the résumé) under the header band. */
+function PhoneMenu({
+  open,
+  setOpen,
+  items,
+  active,
+}: {
+  open: boolean;
+  setOpen: (v: boolean) => void;
+  items: { id: string; label: string }[];
+  active: string;
+}) {
+  const btn = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        btn.current?.focus();
+      }
+    };
+    // the menu belongs to phones: close it if the window grows past md
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onMq = () => mq.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [open, setOpen]);
+
+  const go = (id: string) => {
+    setOpen(false);
+    scrollToTarget(`#${id}`);
+  };
+
+  return (
+    <div className="md:hidden">
+      <button
+        ref={btn}
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={open ? "Close menu" : "Open menu"}
+        className="pointer-events-auto relative grid h-10 w-10 place-items-center rounded-full border border-line bg-paper text-ink transition-colors before:absolute before:-inset-1 before:content-[''] active:border-ink"
+      >
+        <span aria-hidden className="relative block h-3 w-[18px]">
+          <span
+            className={`absolute left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+              open ? "top-[5px] rotate-45" : "top-0.5"
+            }`}
+          />
+          <span
+            className={`absolute left-0 h-[1.5px] w-full rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+              open ? "top-[5px] -rotate-45" : "top-[8px]"
+            }`}
+          />
+        </span>
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <>
+            {/* tap anywhere outside to close */}
+            <motion.div
+              key="scrim"
+              aria-hidden
+              onClick={() => setOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="pointer-events-auto fixed inset-x-0 bottom-0 top-[64px] bg-ink/25"
+            />
+            <motion.nav
+              key="panel"
+              id={panelId}
+              aria-label="Sections"
+              initial={{ clipPath: "inset(0 0 100% 0)" }}
+              animate={{ clipPath: "inset(0 0 0% 0)" }}
+              exit={{ clipPath: "inset(0 0 100% 0)" }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto fixed inset-x-0 top-[64px] border-b border-line bg-paper px-5 pb-7 pt-3"
+            >
+              <ul className="divide-y divide-line">
+                {items.map((it, i) => {
+                  const on = active === it.id;
+                  return (
+                    <motion.li
+                      key={it.id}
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.06 + i * 0.04, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => go(it.id)}
+                        aria-current={on ? "true" : undefined}
+                        className="flex w-full items-center justify-between py-3.5 text-left"
+                      >
+                        <span className={`display text-[2rem] ${on ? "text-ink" : "text-ink-2"}`}>{it.label}</span>
+                        {on && <span aria-hidden className="h-2 w-2 rounded-full bg-lily" />}
+                      </button>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+              <ResumeButton className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-ink px-5 py-3.5 text-sm font-semibold text-paper transition-colors active:bg-lily-ink">
+                Resume
+              </ResumeButton>
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -154,7 +279,7 @@ export function GistToggle({
 
   return (
     <div
-      className="pointer-events-auto relative shrink-0"
+      className="pointer-events-auto relative hidden shrink-0 md:block"
       onPointerEnter={() => setHint(true)}
       onPointerLeave={() => setHint(false)}
       onFocus={() => setHint(true)}

@@ -146,7 +146,8 @@ export default function Toolkit() {
               </motion.div>
             ) : (
               <motion.p key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mono-data pt-1 text-ink-3">
-                point at a tool to see where I used it · click to pin it
+                <span className="[@media(hover:none)]:hidden">point at a tool to see where I used it · click to pin it</span>
+                <span className="hidden [@media(hover:none)]:inline">tap a tool to see where I used it</span>
               </motion.p>
             )}
           </AnimatePresence>

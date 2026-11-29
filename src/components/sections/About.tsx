@@ -9,7 +9,7 @@ import { scrollToTarget } from "@/components/SmoothScroll";
 
 function Actions({ hidden }: { hidden?: boolean }) {
   return (
-    <div className="mt-8 flex flex-wrap gap-2.5">
+    <div className="mt-6 flex flex-wrap gap-2.5 md:mt-8">
       <button
         tabIndex={hidden ? -1 : undefined}
         onClick={() => scrollToTarget("#works")}
@@ -58,11 +58,12 @@ export default function About() {
   return (
     <section id="about" ref={ref} aria-labelledby="about-title" data-chapter="About" className="scene scroll-mt-20" style={{ height: "340vh" }}>
       <div className="scene-stage">
-        <div className="mx-auto grid h-full max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1.05fr_1fr] md:gap-16 md:px-8">
+        {/* phones: the pinned stage is one screen tall, so the lily shrinks to leave the beat's copy room to finish */}
+        <div className="mx-auto grid h-full max-w-6xl content-center gap-4 px-5 pb-8 pt-20 md:grid-cols-[1.05fr_1fr] md:content-normal md:items-center md:gap-16 md:px-8 md:py-20">
           <div className="relative md:order-2">
             <div aria-hidden className="pointer-events-none absolute left-[10%] top-[8%] h-[55%] w-[80%] rounded-full bg-blush/30 blur-[80px]" />
             <div aria-hidden className="pointer-events-none absolute bottom-[6%] left-[20%] h-[40%] w-[50%] rounded-full bg-leaf-tint/80 blur-[70px]" />
-            <AsciiLily stem stemLength={0.55} progress={bloom} className="relative mx-auto w-[min(100%,46svh)]" />
+            <AsciiLily stem stemLength={0.55} progress={bloom} className="relative mx-auto w-[min(62%,26svh)] md:w-[min(100%,46svh)]" />
           </div>
 
           <div className="relative md:order-1">
@@ -71,7 +72,7 @@ export default function About() {
             </h2>
 
             {/* scrolling story: one beat at a time; the gist shows them all */}
-            <div className={still ? "space-y-12" : "relative min-h-[27rem]"}>
+            <div className={still ? "space-y-12" : "relative min-h-[21rem] md:min-h-[27rem]"}>
               {beats.map((b, i) => {
                 const on = still || i === active;
                 return (
@@ -82,8 +83,8 @@ export default function About() {
                       on ? "translate-y-0 opacity-100 blur-0" : `${i < active ? "-translate-y-4" : "translate-y-4"} pointer-events-none opacity-0 blur-[2px]`
                     }`}
                   >
-                    <h3 className="display text-[clamp(2rem,4.2vw,3.5rem)]">{b.title}</h3>
-                    <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink-2">{b.body}</p>
+                    <h3 className="display text-[clamp(1.75rem,4.2vw,3.5rem)]">{b.title}</h3>
+                    <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink-2 md:mt-5 md:text-lg">{b.body}</p>
                     {!still && <Actions hidden={!on} />}
                   </article>
                 );
@@ -93,7 +94,7 @@ export default function About() {
             {still && <Actions />}
 
             {!still && (
-              <ol aria-hidden className="mt-8 flex gap-2">
+              <ol aria-hidden className="mt-4 flex gap-2 md:mt-8">
                 {beats.map((b, i) => (
                   <li key={b.label} className="h-0.5 w-10 overflow-hidden bg-line">
                     <span

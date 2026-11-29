@@ -41,7 +41,7 @@ export function TypeTags({ tags, className }: { tags: WorkTag[]; className?: str
   );
 }
 
-export const hrefFor = (w: Work) => (w.caseStudy ? `/work/${w.slug}` : w.link?.href);
+export const hrefFor = (w: Work) => (w.caseStudy ? `/work/${w.slug}` : w.links?.[0]?.href);
 
 /** Each work gets its own plant on its card until a real cover is added. */
 const PLANTS: FloraVariant[] = ["sprig", "meadow", "grass", "sprig", "meadow", "grass", "sprig", "meadow", "grass"];

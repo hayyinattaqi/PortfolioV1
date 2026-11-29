@@ -6,10 +6,32 @@ export const ipalGis: CaseStudy = {
   timeline: "Feb — May 2026",
   sections: {
     tldr: {
-      title: "Five thousand manholes, finally on one map",
+      title: "I put five thousand manholes on one public map",
       body: [
-        "Yogyakarta's wastewater network (5,136 manholes and 337 pipe lines, about 135 km) was checked by officers walking the city one asset at a time. I designed IPAL GIS for the province's wastewater office: a public map where anyone can see the network and report a problem, and a CMS where officers keep the network data current and take each complaint through to a documented repair.",
-        "It's live at bpalpjk.jogjaprov.go.id.",
+        {
+          kind: "brief",
+          project:
+            "IPAL GIS, a web GIS for BPALPJK (Dinas PUP-ESDM D.I. Yogyakarta), the provincial office that maintains Yogyakarta's wastewater network: a public map plus a CMS for officers.",
+          problem:
+            "5,136 manholes and 337 pipe lines (about 135 km) were monitored by officers walking the city one asset at a time. Damage could sit unnoticed until the next round, citizens had no channel to report it, and repairs were documented by hand.",
+          opportunity:
+            "Thousands of people walk past those manholes every day. Give them a one-minute way to report, and the office gets early warnings from across the whole city.",
+          solution:
+            "As the team's only UI/UX designer, I designed both sides: a public map anyone can read at a glance and report from with no account, and a CMS where officers upload network data and take every complaint through a 4-step, fully documented repair workflow.",
+          result:
+            "Live on the provincial government's site, bpalpjk.jogjaprov.go.id. The whole network is on a public map, and repair documentation is now a by-product of doing the work, not a separate handwritten report.",
+        },
+        {
+          kind: "did",
+          items: [
+            { lead: "Designed the map language:", text: "pipes coloured by condition, manholes as dots, and one legend shared by citizens and officers, so a report and a repair talk about the same thing." },
+            { lead: "Designed the citizen report flow:", text: "tap the asset, Lapor Masalah, photo, captcha, ticket number. A 'my location' button means nobody needs to know an asset ID." },
+            { lead: "Caught a flaw in my own first version", text: "and added a Peta Detail / Peta Simpel basemap switch, because thin pipes were hard to read over satellite imagery." },
+            { lead: "Redesigned the complaint model,", text: "grouping reports by asset so one blocked manhole isn't reviewed a dozen times by the same officer." },
+            { lead: "Designed the officer CMS:", text: "GeoJSON and shapefile upload with history, complaint management, and a 4-step repair workflow with a full status history." },
+            { lead: "Led revisions with the client", text: "and worked with the developers through implementation, reworking data management, complaints and the landing page from the product owner's feedback." },
+          ],
+        },
       ],
     },
     background: {
@@ -35,10 +57,10 @@ export const ipalGis: CaseStudy = {
       ],
     },
     process: {
-      title: "Designing it, then redesigning it",
+      title: "How I designed it, then redesigned it",
       body: [
         { kind: "h3", n: "01", text: "A map you can read at a glance" },
-        "Colour carries the condition of every pipe: green for working, yellow for under repair, red for broken. Manholes are blue dots. Citizens and officers read the same legend, so a report and a repair talk about the same thing.",
+        "I made colour carry the condition of every pipe: green for working, yellow for under repair, red for broken. Manholes are blue dots. Citizens and officers read the same legend, so a report and a repair talk about the same thing.",
         { kind: "visual", name: "ipal-legend", caption: "The map language: pipes coloured by condition, manholes as dots, and a choice of basemap." },
 
         { kind: "h3", n: "02", text: "One basemap wasn't enough" },
@@ -46,12 +68,12 @@ export const ipalGis: CaseStudy = {
         { kind: "figure", img: img("map-config", "Mobile map screen next to explorations of map controls and a Peta Detail / Peta Simpel switch"), caption: "Exploring the map controls on mobile: zoom, my location, and the Detail / Simpel switch." },
 
         { kind: "h3", n: "03", text: "Reporting from where you stand" },
-        "Reporting starts on the map: tap the pipe or manhole, press Lapor Masalah, describe the problem, add a photo, answer a captcha, send. A 'my location' button jumps to the assets around you, so nobody needs to know an asset ID.",
+        "I started reporting on the map itself: tap the pipe or manhole, press Lapor Masalah, describe the problem, add a photo, answer a captcha, send. A 'my location' button jumps to the assets around you, so nobody needs to know an asset ID.",
         {
           kind: "compare",
           before: { ...img("report-early", "First design of the report page: a framed map and a form with reCAPTCHA"), tag: "first design" },
           after: { ...img("report-final", "Final report page: the map fills half the screen and the asset popup shows condition and risk"), tag: "final" },
-          caption: "The report page. The map got half the screen, the asset popup now shows its condition and risk class, and the captcha became a simple sum.",
+          caption: "The report page, before and after my iteration. I gave the map half the screen, made the asset popup show its condition and risk class, and swapped the captcha for a simple sum.",
         },
 
         { kind: "h3", n: "04", text: "Rethinking the complaint ticket" },
@@ -59,12 +81,12 @@ export const ipalGis: CaseStudy = {
         { kind: "visual", name: "ipal-tickets" },
 
         { kind: "h3", n: "05", text: "Revisions with the client" },
-        "We reviewed the screens with the product owner and reworked network data management, complaint management and the landing page from that feedback, including a history of every status change on a complaint.",
+        "I walked the product owner through the screens, then reworked network data management, complaint management and the landing page from their feedback, including a history of every status change on a complaint.",
         { kind: "figure", img: img("revision-board", "Figma board titled REVISI with reworked data, complaint and landing page screens"), caption: "The revision round in Figma." },
       ],
     },
     product: {
-      title: "A public map, and a CMS that documents every repair",
+      title: "What I designed: a public map, and a CMS that documents every repair",
       body: [
         {
           kind: "demo",
@@ -74,9 +96,9 @@ export const ipalGis: CaseStudy = {
         },
         { kind: "figure", frame: "browser", img: img("public-map", "Public map of Yogyakarta covered in green pipe lines, with filter and statistics panels and a search bar"), caption: "The public map: filter the network, open network statistics, search by pipe ID, street or coordinates." },
         { kind: "figure", frame: "browser", img: img("report-live", "Live report form next to the map"), caption: "Reporting a problem on the live site." },
-        "Behind the login, officers manage the network itself. Instead of editing records one by one, they upload a GeoJSON file (or a zipped shapefile) of pipes or manholes, and the public map redraws from it. Every upload stays in a history.",
+        "Behind the login, officers manage the network itself. Instead of making them edit records one by one, I designed it so they upload a GeoJSON file (or a zipped shapefile) of pipes or manholes, and the public map redraws from it. Every upload stays in a history.",
         { kind: "figure", frame: "browser", img: img("geojson-upload", "Upload GeoJSON dialog over the network data table"), caption: "Uploading network data." },
-        "Each complaint then moves through a four-step workflow, and every step leaves a record: who verified it, the first action, progress notes and photos during the repair, and the closing note. The asset's status on the public map changes with it.",
+        "Each complaint then moves through a four-step workflow I designed, and every step leaves a record: who verified it, the first action, progress notes and photos during the repair, and the closing note. The asset's status on the public map changes with it.",
         {
           kind: "flow",
           steps: [
@@ -94,7 +116,7 @@ export const ipalGis: CaseStudy = {
     impact: {
       title: "Repairs that leave a paper trail, without the paper",
       body: [
-        "Officers used to write repair documentation by hand. Now the documentation is the workflow itself: verifying, acting on and closing a complaint records it, with photos, as it happens.",
+        "Officers used to write repair documentation by hand. In my design, the documentation is the workflow itself: verifying, acting on and closing a complaint records it, with photos, as it happens.",
         "And the network is public. Anyone in Yogyakarta can see the pipes under their street and report a problem straight to the office that fixes it.",
       ],
       stats: [

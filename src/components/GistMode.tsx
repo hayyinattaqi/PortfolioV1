@@ -6,15 +6,31 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
  * "the gist" = the short-on-time reading mode (recruiters, busy people).
  * It skips the laptop intro, hides the purely-for-fun sections and trims case studies
  * to TL;DR + Impact. Choice is remembered; `?gist` in a link turns it on.
+ * Phones (below md) always read the whole story: there is no toggle there, so the gist
+ * never applies, but a stored choice is kept for the next desktop visit.
  */
 
 export const GIST_KEY = "hayyina:gist";
+const PHONE = "(max-width: 767px)";
 
 /** Runs before first paint so the page never flashes the wrong mode. */
-export const gistBootScript = `(function(){try{var q=new URLSearchParams(location.search);var v=q.has("gist")?(q.get("gist")!=="0"?"1":"0"):localStorage.getItem("${GIST_KEY}");if(v==="1")document.documentElement.dataset.gist="";if(q.has("gist"))localStorage.setItem("${GIST_KEY}",v);}catch(e){}})();`;
+export const gistBootScript = `(function(){try{var q=new URLSearchParams(location.search);var v=q.has("gist")?(q.get("gist")!=="0"?"1":"0"):localStorage.getItem("${GIST_KEY}");if(q.has("gist"))localStorage.setItem("${GIST_KEY}",v);if(v==="1"&&!matchMedia("${PHONE}").matches)document.documentElement.dataset.gist="";}catch(e){}})();`;
 
 type Ctx = { gist: boolean; setGist: (v: boolean) => void; ready: boolean };
 const GistContext = createContext<Ctx>({ gist: false, setGist: () => {}, ready: false });
+
+const stored = () => {
+  try {
+    return localStorage.getItem(GIST_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+const apply = (v: boolean) => {
+  if (v) document.documentElement.dataset.gist = "";
+  else delete document.documentElement.dataset.gist;
+};
 
 export function GistProvider({ children }: { children: ReactNode }) {
   const [gist, setState] = useState(false);
@@ -23,12 +39,20 @@ export function GistProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setState(document.documentElement.hasAttribute("data-gist"));
     setReady(true);
+    // crossing the phone breakpoint (rotation, resizing a window) switches the mode with it
+    const mq = window.matchMedia(PHONE);
+    const onChange = () => {
+      const v = !mq.matches && stored();
+      apply(v);
+      setState(v);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const setGist = useCallback((v: boolean) => {
     setState(v);
-    if (v) document.documentElement.dataset.gist = "";
-    else delete document.documentElement.dataset.gist;
+    apply(v);
     try {
       localStorage.setItem(GIST_KEY, v ? "1" : "0");
     } catch {

@@ -25,6 +25,10 @@ export type VisualName =
 export type DemoName = "ipal-report" | "kaha-approve";
 
 export type Block =
+  /** TL;DR at a glance: one or two sentences each, for a reviewer who reads nothing else */
+  | { kind: "brief"; project: string; problem: string; opportunity: string; solution: string; result: string }
+  /** "What I did": my own contributions, each led by a bold verb phrase ("Designed the map language") */
+  | { kind: "did"; title?: string; items: { lead: string; text: string }[] }
   /** numbered sub-heading inside a section: "01  Scoping to one client" */
   | { kind: "h3"; n?: string; text: string }
   | { kind: "figure"; img: Img; caption?: string; frame?: "browser" | "plain" }

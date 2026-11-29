@@ -86,7 +86,8 @@ export default function Contact() {
       <footer className="relative border-t border-line bg-paper">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-5 py-6 md:flex-row md:px-8">
           <p className="text-sm text-ink-3">
-            Designed &amp; built by {profile.fullName} · {profile.location}
+            Designed &amp; built by {profile.fullName}
+            <span className="block sm:inline"><span className="hidden sm:inline"> · </span>{profile.location}</span>
           </p>
           <p className="mono-data text-ink-3">© {new Date().getFullYear()}</p>
         </div>

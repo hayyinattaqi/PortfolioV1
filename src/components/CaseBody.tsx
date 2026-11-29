@@ -34,25 +34,8 @@ export default function CaseBody({ work }: { work: Work }) {
   }, [shown]);
 
   return (
-    <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-24 md:grid-cols-[200px_minmax(0,1fr)] md:gap-16 md:px-8">
-      {/* phones: the section labels ride under the header as a scrollable row */}
-      <nav aria-label="On this page" className="sticky top-[57px] z-30 -mx-4 border-b border-line bg-paper md:hidden">
-        <ol className="flex gap-5 overflow-x-auto px-4 py-3 text-sm [scrollbar-width:none]">
-          {shown.map((s) => (
-            <li key={s.key} className="shrink-0">
-              <a
-                href={`#${s.key}`}
-                aria-current={active === s.key ? "location" : undefined}
-                className={`inline-flex items-center gap-1.5 ${active === s.key ? "font-semibold text-ink" : "text-ink-3"}`}
-              >
-                <Icon name={s.key} className="text-[15px]" />
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
+    <section className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-12 px-5 pb-24 md:grid-cols-[200px_minmax(0,1fr)] md:gap-16 md:px-8">
+      {/* phones have no section nav: the story simply scrolls to the end */}
       <nav aria-label="On this page" className="hidden md:block">
         <ol className="sticky top-28 space-y-4">
           {shown.map((s) => {
@@ -118,11 +101,11 @@ export default function CaseBody({ work }: { work: Work }) {
               )}
 
               {sec.stats && (
-                <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
+                <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8">
                   {sec.stats.map((st, k) => (
                     <FadeUp key={`${st.label}-${k}`} delay={k * 0.08} y={20} className="flex flex-col-reverse border-t border-ink pt-3">
                       <dt className="mono-data mt-2 text-ink-2">{st.label}</dt>
-                      <dd className="display text-5xl tabular-nums">
+                      <dd className="display whitespace-nowrap text-[clamp(2rem,9vw,3rem)] tabular-nums">
                         <CountUp value={st.value} />
                       </dd>
                     </FadeUp>

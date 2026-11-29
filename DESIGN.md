@@ -277,7 +277,7 @@ A single centred column of max 72rem with 20px gutters (32px from md). Chapters 
 
 **Gist mode.** Set on `<html>` before first paint (from `localStorage` or `?gist`). It skips the laptop intro, hides `[data-story]` chapters and chrome (gallery, inspector, status chip, Statement CTAs, the Contact wave) and trims case studies to TL;DR and Impact. Toggling preserves the reader's position.
 
-Responsive: the nav's section pills hide below md; the ruler shows from lg and the status chip from xl; the gist toggle shortens to "story / gist" below sm; the case-study TOC becomes a sticky horizontal row on phones.
+Responsive: the nav's section pills hide below md; the ruler shows from lg and the status chip from xl; the gist toggle shortens to "story / gist" below sm. **Phones (below md, 2026-11-29 at the owner's request):** always the whole story. There is no gist toggle and the gist never applies (a stored choice is kept for desktop); a burger menu replaces both. Case studies have no section nav on phones: the story scrolls to the end. In About, the pinned stage shrinks the lily (min(62%, 26svh)) and the type so each beat's copy finishes inside one screen.
 
 ## Elevation & Depth
 
@@ -329,7 +329,9 @@ The only other boxed surface is the gist end-note (paper-2, 6px, 24 to 32px padd
 - **Header:** monogram "HA" in a 40px circle (bold, -0.04em) with the status chip beside it (from xl); section pills centre (from md, once past the intro); gist toggle right; all on the ground band.
 - **Section pills:** a hairline pill group; the active item gets a paper-2 pill with an inset hairline ring that glides on a spring.
 - **Gist toggle:** a segmented pill, "the whole story / the gist"; the selected side is an ink thumb sliding on a spring. A 6px-cornered paper tooltip with hairline border and caret ("short on time? here's the gist") peeks once for first-time desktop visitors.
-- **Case-study TOC:** sticky sidebar of section labels in ink-3; the current one goes semibold ink with a 2px lily caret.
+- **Phone menu (below md):** a 40px hairline circle matching the monogram, two 1.5px ink lines that cross into an X. It drops an opaque paper panel under the header band (clip-path reveal, house ease, no shadow) over an ink/25 scrim: section names set in display at 2rem between hairlines (the current one ink with a 6px lily dot, the rest ink-2), then a full-width ink "Resume" pill. Esc, a tap on the scrim, or picking a section closes it.
+- **Case-study TOC:** sticky sidebar of section labels in ink-3; the current one goes semibold ink with a 2px lily caret. Desktop only.
+- **Case-study links:** under the summary, "Visit live site" (ink pill, globe icon) and "View on GitHub" (outline pill, GitHub mark); both open in a new tab.
 
 ### Icons
 **The Drawn Arrow Rule.** Navigation arrows are the site's own stroked arrow in five directions (up, down, left, right, up-right), 1em box, 1.75 stroke, round caps and joins, current colour. Up-right marks external links, right marks internal ones.

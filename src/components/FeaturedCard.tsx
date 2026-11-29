@@ -88,7 +88,7 @@ function DemoVideo({ src, poster, className, style }: { src: string; poster: str
 }
 
 export default function FeaturedCard({ work, feature: f, index }: { work: Work; feature: Feature; index: number }) {
-  const href = work.caseStudy ? `/work/${work.slug}` : (work.link?.href ?? "#");
+  const href = work.caseStudy ? `/work/${work.slug}` : (work.links?.[0]?.href ?? "#");
   const style = { "--wash-1": f.wash[0], "--wash-2": f.wash[1] } as CSSProperties;
 
   return (

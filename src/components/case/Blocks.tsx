@@ -59,10 +59,54 @@ const VERDICT_ICON: Record<"kept" | "dropped" | "added" | "changed", IconName> =
   changed: "refresh",
 };
 
+const BRIEF_ROWS: { key: "project" | "problem" | "opportunity" | "solution" | "result"; label: string; icon: IconName }[] = [
+  { key: "project", label: "the project", icon: "product" },
+  { key: "problem", label: "the problem", icon: "warn" },
+  { key: "opportunity", label: "the opportunity", icon: "sparkles" },
+  { key: "solution", label: "my solution", icon: "bulb" },
+  { key: "result", label: "the result", icon: "trophy" },
+];
+
 /* ───────── blocks ───────── */
 
 function BlockView({ b }: { b: Block }) {
   switch (b.kind) {
+    case "brief":
+      return (
+        <dl className="divide-y divide-line border-y border-line">
+          {BRIEF_ROWS.map((r, i) => (
+            <FadeUp key={r.key} delay={i * 0.06} y={14} className="grid gap-x-8 gap-y-1.5 py-4 sm:grid-cols-[10.5rem_1fr]">
+              <dt className={`mono-data inline-flex h-fit items-center gap-1.5 pt-1 ${r.key === "result" || r.key === "solution" ? "text-lily-ink" : "text-ink-3"}`}>
+                <Icon name={r.icon} className="text-[15px]" />
+                {r.label}
+              </dt>
+              <dd className={`max-w-[62ch] text-[17px] leading-relaxed ${r.key === "result" ? "font-semibold text-ink" : "text-ink"}`}>{b[r.key]}</dd>
+            </FadeUp>
+          ))}
+        </dl>
+      );
+
+    case "did":
+      return (
+        <div className="rounded-[6px] bg-lily-tint/60 px-5 py-6 ring-1 ring-inset ring-lily/25 md:px-7">
+          <p className="mono-data inline-flex items-center gap-1.5 text-lily-ink">
+            <Icon name="star" className="text-[15px]" />
+            my part
+          </p>
+          <p className="mt-1.5 text-2xl font-semibold tracking-[-0.015em] text-ink">{b.title ?? "What I did"}</p>
+          <ul className="mt-5 space-y-3.5">
+            {b.items.map((it, i) => (
+              <FadeUp as="li" key={it.lead} delay={i * 0.05} y={12} className="flex gap-3">
+                <Icon name="check" className="mt-[3px] shrink-0 text-[19px] text-lily-ink" />
+                <p className="text-[16px] leading-relaxed text-ink-2">
+                  <strong className="font-semibold text-ink">{it.lead}</strong> {it.text}
+                </p>
+              </FadeUp>
+            ))}
+          </ul>
+        </div>
+      );
+
     case "h3":
       return (
         <h3 className="flex items-baseline gap-3 pt-6 text-2xl font-semibold tracking-[-0.015em] text-ink">
